@@ -34,7 +34,7 @@ intelligent-turbulence-lab/
 ## Design System
 
 ### Fonts (loaded from Google Fonts)
-- **Syne** (800, 700, 600) — headings, labels, UI elements
+- **Space Grotesk** (700) — headings, labels, UI elements
 - **Lora** (400, 600, italic) — body text
 - **DM Mono** (300, 400) — labels, metadata, code-style text
 
