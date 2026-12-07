@@ -156,13 +156,26 @@
 
     .hero-viz {
       position: absolute;
-      right: -2%;
+      right: 4%;
       top: 50%;
       transform: translateY(-50%);
-      width: 55%;
-      max-width: 680px;
-      opacity: 0.35;
+      width: 40%;
+      max-width: 600px;
       pointer-events: none;
+    }
+
+    .logo-eddy {
+      transform-box: view-box;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+      will-change: transform;
+    }
+
+    @keyframes logo-cw  { to { transform: rotate(360deg); } }
+    @keyframes logo-ccw { to { transform: rotate(-360deg); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .logo-eddy { animation: none; }
     }
 
     .hero-content {
@@ -268,52 +281,6 @@
     @keyframes bounce {
       0%, 100% { transform: translateX(-50%) translateY(0); }
       50%       { transform: translateX(-50%) translateY(6px); }
-    }
-
-    /* ── Vortex SVG animation ── */
-    .vortex-path {
-      fill: none;
-      stroke: rgba(14,143,168,0.6);
-      stroke-width: 1.5;
-      stroke-linecap: round;
-    }
-
-    .vortex-path-amber {
-      fill: none;
-      stroke: rgba(212,96,10,0.5);
-      stroke-width: 1;
-      stroke-linecap: round;
-    }
-
-    .streamline { animation: flow 4s linear infinite; }
-    .streamline:nth-child(2) { animation-duration: 5.5s; animation-delay: -1s; }
-    .streamline:nth-child(3) { animation-duration: 3.8s; animation-delay: -2s; }
-    .streamline:nth-child(4) { animation-duration: 6s; animation-delay: -0.5s; }
-    .streamline:nth-child(5) { animation-duration: 4.5s; animation-delay: -3s; }
-    .streamline:nth-child(6) { animation-duration: 5s; animation-delay: -1.5s; }
-    .streamline:nth-child(7) { animation-duration: 3.5s; animation-delay: -2.5s; }
-    .streamline:nth-child(8) { animation-duration: 6.5s; animation-delay: -0.8s; }
-
-    @keyframes flow {
-      from { stroke-dashoffset: 1000; }
-      to   { stroke-dashoffset: 0; }
-    }
-
-    .vortex-ring {
-      fill: none;
-      stroke: rgba(14,143,168,0.2);
-      stroke-width: 1;
-      transform-origin: center;
-      will-change: transform;
-    }
-
-    .vortex-ring:nth-child(1) { animation: spin 8s linear infinite; }
-    .vortex-ring:nth-child(2) { animation: spin 12s linear infinite reverse; }
-    .vortex-ring:nth-child(3) { animation: spin 16s linear infinite; }
-
-    @keyframes spin {
-      from { transform: rotate(0deg); }
-      to   { transform: rotate(360deg); }
     }
 
     /* ── Intro Video ── */
@@ -937,47 +904,28 @@
   <section id="hero">
     <div class="hero-bg"></div>
 
-    <!-- Vortex visualization -->
-    <svg class="hero-viz" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <!-- Vortex rings -->
-      <g transform="translate(300,300)">
-        <ellipse class="vortex-ring" rx="240" ry="80" />
-        <ellipse class="vortex-ring" rx="180" ry="60" />
-        <ellipse class="vortex-ring" rx="120" ry="40" />
-      </g>
-      <!-- Streamlines -->
-      <path class="vortex-path streamline" stroke-dasharray="600" stroke-dashoffset="600"
-        d="M20,300 C80,200 180,150 300,180 C420,210 500,270 560,300 C500,330 420,390 300,420 C180,450 80,400 20,300 Z" />
-      <path class="vortex-path streamline" stroke-dasharray="550" stroke-dashoffset="550"
-        d="M60,300 C110,220 200,175 300,195 C400,215 480,268 530,300 C480,332 400,385 300,405 C200,425 110,380 60,300 Z" />
-      <path class="vortex-path streamline" stroke-dasharray="480" stroke-dashoffset="480"
-        d="M100,300 C140,235 220,200 300,210 C380,220 455,268 500,300 C455,332 380,380 300,390 C220,400 140,365 100,300 Z" />
-      <path class="vortex-path streamline" stroke-dasharray="400" stroke-dashoffset="400"
-        d="M140,300 C170,250 240,225 300,228 C360,231 425,268 460,300 C425,332 360,369 300,372 C240,375 170,350 140,300 Z" />
-      <!-- Amber streamlines -->
-      <path class="vortex-path-amber streamline" stroke-dasharray="700" stroke-dashoffset="700"
-        d="M0,280 C50,160 170,100 300,130 C430,160 530,230 580,280 L580,320 C530,370 430,440 300,470 C170,500 50,440 0,320 Z" />
-      <path class="vortex-path-amber streamline" stroke-dasharray="650" stroke-dashoffset="650"
-        d="M10,260 C70,140 185,80 300,110 C415,140 520,215 570,260 L570,340 C520,385 415,460 300,490 C185,520 70,460 10,340 Z" />
-      <!-- Particle dots -->
-      <circle cx="300" cy="180" r="3" fill="rgba(14,143,168,0.7)">
-        <animateMotion dur="4s" repeatCount="indefinite"
-          path="M0,0 C100,-50 200,-30 220,0 C200,30 100,50 0,0 Z" />
-      </circle>
-      <circle cx="300" cy="420" r="2.5" fill="rgba(212,96,10,0.7)">
-        <animateMotion dur="5.5s" repeatCount="indefinite" begin="-2s"
-          path="M0,0 C-80,40 -160,20 -180,0 C-160,-20 -80,-40 0,0 Z" />
-      </circle>
-      <circle cx="150" cy="300" r="2" fill="rgba(14,143,168,0.5)">
-        <animateMotion dur="3.5s" repeatCount="indefinite" begin="-1s"
-          path="M0,0 C60,-80 140,-60 150,0 C140,60 60,80 0,0 Z" />
-      </circle>
-      <!-- Center vortex core -->
-      <circle cx="300" cy="300" r="8" fill="none" stroke="rgba(14,143,168,0.4)" stroke-width="1.5">
-        <animate attributeName="r" values="8;14;8" dur="2s" repeatCount="indefinite" />
-        <animate attributeName="opacity" values="0.4;0.1;0.4" dur="2s" repeatCount="indefinite" />
-      </circle>
-      <circle cx="300" cy="300" r="3" fill="rgba(14,143,168,0.8)" />
+    <!-- ITL logo mark (from logo/itl_mark_animated.svg): channel walls + 2-3-1 network of rotating eddies -->
+    <svg class="hero-viz" viewBox="-10 -8 220 126" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Intelligent Turbulence Lab logo">
+      <rect x="0" y="3" width="200" height="7" rx="3.5" fill="#D5DCE6"/>
+      <rect x="0" y="100" width="200" height="7" rx="3.5" fill="#D5DCE6"/>
+      <polyline points="0,38 18.5,38" fill="none" stroke="#9EE3F0" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+      <polyline points="0,72 18.5,72" fill="none" stroke="#9EE3F0" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+      <polyline points="183.5,55 200,55" fill="none" stroke="#9EE3F0" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+      <polyline points="41.75,37.47 44.75,37.13 47.54,36.72 50.15,36.25 52.61,35.73 54.93,35.16 57.14,34.55 59.26,33.91 61.32,33.25 63.34,32.57 65.33,31.89 67.33,31.2 69.36,30.53 71.44,29.88 73.58,29.25 75.83,28.65 78.19,28.09 80.7,27.59 83.37,27.13 86.23,26.75 86.23,26.75" fill="none" stroke="#F2A541" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/>
+      <polyline points="41.75,38.75 44.75,39.23 47.54,39.81 50.15,40.48 52.61,41.22 54.93,42.03 57.14,42.89 59.26,43.8 61.32,44.74 63.34,45.69 65.33,46.66 67.33,47.63 69.36,48.58 71.44,49.51 73.58,50.4 75.83,51.25 78.19,52.03 80.7,52.75 83.37,53.39 86.23,53.94 86.23,53.94" fill="none" stroke="#F2A541" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/>
+      <polyline points="41.75,40.02 44.75,41.33 47.54,42.9 50.15,44.7 52.61,46.72 54.93,48.9 57.14,51.24 59.26,53.69 61.32,56.23 63.34,58.82 65.33,61.44 67.33,64.05 69.36,66.63 71.44,69.14 73.58,71.55 75.83,73.84 78.19,75.98 80.7,77.92 83.37,79.65 86.23,81.14 86.23,81.14" fill="none" stroke="#F2A541" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/>
+      <polyline points="41.75,69.98 44.75,68.67 47.54,67.1 50.15,65.3 52.61,63.28 54.93,61.1 57.14,58.76 59.26,56.31 61.32,53.77 63.34,51.18 65.33,48.56 67.33,45.95 69.36,43.37 71.44,40.86 73.58,38.45 75.83,36.16 78.19,34.02 80.7,32.08 83.37,30.35 86.23,28.86 86.23,28.86" fill="none" stroke="#F2A541" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/>
+      <polyline points="41.75,71.25 44.75,70.77 47.54,70.19 50.15,69.52 52.61,68.78 54.93,67.97 57.14,67.11 59.26,66.2 61.32,65.26 63.34,64.31 65.33,63.34 67.33,62.37 69.36,61.42 71.44,60.49 73.58,59.6 75.83,58.75 78.19,57.97 80.7,57.25 83.37,56.61 86.23,56.06 86.23,56.06" fill="none" stroke="#F2A541" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/>
+      <polyline points="41.75,72.53 44.75,72.87 47.54,73.28 50.15,73.75 52.61,74.27 54.93,74.84 57.14,75.45 59.26,76.09 61.32,76.75 63.34,77.43 65.33,78.11 67.33,78.8 69.36,79.47 71.44,80.12 73.58,80.75 75.83,81.35 78.19,81.91 80.7,82.41 83.37,82.87 86.23,83.25 86.23,83.25" fill="none" stroke="#F2A541" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/>
+      <polyline points="113.77,27.8 116.63,28.74 119.3,29.83 121.81,31.06 124.17,32.4 126.42,33.85 128.56,35.37 130.64,36.95 132.67,38.58 134.67,40.22 136.66,41.87 138.68,43.51 140.74,45.11 142.86,46.65 145.07,48.13 147.39,49.51 149.85,50.77 152.46,51.91 155.25,52.9 156.23,53.2" fill="none" stroke="#F2A541" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/>
+      <polyline points="113.77,55 116.63,55 119.3,55 121.81,55 124.17,55 126.42,55 128.56,55 130.64,55 132.67,55 134.67,55 136.66,55 138.68,55 140.74,55 142.86,55 145.07,55 147.39,55 149.85,55 152.46,55 155.25,55 156.23,55" fill="none" stroke="#F2A541" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/>
+      <polyline points="113.77,82.2 116.63,81.26 119.3,80.17 121.81,78.94 124.17,77.6 126.42,76.15 128.56,74.63 130.64,73.05 132.67,71.42 134.67,69.78 136.66,68.13 138.68,66.49 140.74,64.89 142.86,63.35 145.07,61.87 147.39,60.49 149.85,59.23 152.46,58.09 155.25,57.1 156.23,56.8" fill="none" stroke="#F2A541" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/>
+      <polyline class="logo-eddy" style="transform-origin:30px 38px;animation-name:logo-ccw;animation-duration:12s" points="31.76,38.96 31.61,39.56 31.25,40.14 30.7,40.63 29.96,40.97 29.1,41.08 28.19,40.93 27.29,40.5 26.5,39.8 25.91,38.85 25.6,37.71 25.61,36.46 25.98,35.2 26.72,34.04 27.8,33.09 29.16,32.44 30.71,32.18 32.33,32.36 33.9,33 35.29,34.08 36.37,35.55 37.04,37.32 37.2,39.27 36.81,41.26 35.88,43.12 34.43,44.71 32.54,45.88 30.35,46.51 28.01,46.53 25.69,45.9" fill="none" stroke="#9EE3F0" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <polyline class="logo-eddy" style="transform-origin:30px 72px;animation-name:logo-cw;animation-duration:12s" points="29.94,74 30.54,74.18 31.22,74.16 31.92,73.93 32.58,73.46 33.11,72.78 33.45,71.91 33.53,70.92 33.32,69.89 32.79,68.9 31.97,68.05 30.89,67.43 29.61,67.12 28.24,67.17 26.87,67.62 25.63,68.47 24.62,69.67 23.95,71.16 23.71,72.84 23.94,74.59 24.67,76.27 25.86,77.73 27.46,78.86 29.37,79.53 31.45,79.66 33.55,79.21 35.51,78.17 37.17,76.6 38.37,74.59 39,72.26" fill="none" stroke="#9EE3F0" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <polyline class="logo-eddy" style="transform-origin:100px 26px;animation-name:logo-ccw;animation-duration:6s" points="98.19,26.85 97.72,26.39 97.39,25.74 97.27,24.94 97.4,24.06 97.83,23.19 98.54,22.42 99.51,21.86 100.69,21.57 101.98,21.63 103.27,22.08 104.46,22.92 105.41,24.13 106.02,25.62 106.21,27.31 105.91,29.07 105.1,30.75 103.8,32.2 102.09,33.29 100.07,33.9 97.87,33.93 95.67,33.33 93.64,32.12 91.96,30.35 90.79,28.11 90.25,25.55 90.43,22.86 91.36,20.25 93.01,17.91 95.3,16.06" fill="none" stroke="#4FB6DA" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <polyline class="logo-eddy" style="transform-origin:100px 55px;animation-name:logo-ccw;animation-duration:12s" points="98.42,53.78 98.62,53.15 99.05,52.56 99.71,52.08 100.55,51.81 101.52,51.79 102.52,52.08 103.47,52.69 104.26,53.6 104.79,54.78 104.97,56.14 104.76,57.58 104.12,58.97 103.07,60.2 101.65,61.13 99.94,61.65 98.08,61.7 96.2,61.2 94.45,60.17 92.99,58.64 91.97,56.7 91.5,54.47 91.66,52.11 92.48,49.81 93.94,47.75 95.98,46.11 98.45,45.05 101.21,44.69 104.04,45.1 106.73,46.3" fill="none" stroke="#4FB6DA" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <polyline class="logo-eddy" style="transform-origin:100px 84px;animation-name:logo-cw;animation-duration:6s" points="100.37,82.04 99.81,81.7 99.09,81.54 98.29,81.62 97.47,81.97 96.73,82.6 96.17,83.49 95.87,84.57 95.89,85.78 96.27,87.01 97.03,88.15 98.14,89.09 99.55,89.71 101.15,89.92 102.83,89.68 104.45,88.95 105.88,87.74 106.96,86.12 107.58,84.19 107.66,82.08 107.14,79.95 106.01,77.97 104.33,76.31 102.19,75.13 99.73,74.56 97.12,74.68 94.56,75.53 92.26,77.08 90.41,79.27 89.19,81.95" fill="none" stroke="#4FB6DA" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <polyline class="logo-eddy" style="transform-origin:170px 55px;animation-name:logo-cw;animation-duration:4s" points="171.92,54.44 171.96,53.78 171.78,53.08 171.34,52.39 170.66,51.83 169.76,51.46 168.72,51.36 167.62,51.58 166.55,52.14 165.63,53.04 164.95,54.24 164.63,55.65 164.71,57.18 165.24,58.71 166.22,60.1 167.61,61.21 169.33,61.93 171.27,62.16 173.27,61.85 175.19,60.95 176.85,59.52 178.1,57.62 178.82,55.37 178.9,52.93 178.29,50.47 177,48.2 175.08,46.31 172.65,44.97 169.87,44.31 166.93,44.44" fill="none" stroke="#F2A541" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
 
     <div class="hero-content">

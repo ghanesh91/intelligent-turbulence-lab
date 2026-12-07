@@ -210,7 +210,7 @@ curl -I https://ghanesh91.github.io/intelligent-turbulence-lab/
 ## Sections Roadmap
 
 Current sections (in order):
-- [x] Hero — animated vortex, lab identity
+- [x] Hero — lab identity + inline animated ITL logo mark (from ../logo/itl_mark_animated.svg; old vortex version saved as git tag v1-vortex-hero)
 - [x] Video — "Lab in 60 Seconds" YouTube intro (click-to-load embed, ID axxS5yz5IcU)
 - [x] About — PI bio, links
 - [x] Research — 6 research area cards
