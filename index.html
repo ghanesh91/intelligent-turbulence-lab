@@ -314,6 +314,104 @@
       to   { transform: rotate(360deg); }
     }
 
+    /* ── Intro Video ── */
+    #video {
+      background: #f0ece5;
+      padding: 7rem 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.8fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .video-grid > * { min-width: 0; }
+
+    .video-intro {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: var(--muted);
+      margin-bottom: 1.75rem;
+    }
+
+    .video-meta {
+      font-family: var(--ff-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .video-meta a { color: var(--teal); border-bottom: 1px solid rgba(10,92,110,0.3); }
+    .video-meta a:hover { color: var(--teal-light); }
+
+    .video-frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: var(--ink);
+      border-radius: 2px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px -20px rgba(10,12,16,0.35);
+    }
+
+    .video-frame iframe,
+    .video-play,
+    .video-play img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-play {
+      padding: 0;
+      background: none;
+      cursor: pointer;
+    }
+
+    .video-play img {
+      object-fit: cover;
+      transition: transform 0.6s ease, opacity 0.3s ease;
+      opacity: 0.88;
+    }
+
+    .video-play:hover img,
+    .video-play:focus-visible img { transform: scale(1.03); opacity: 1; }
+
+    .video-play-icon {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 76px; height: 76px;
+      margin: -38px 0 0 -38px;
+      border-radius: 50%;
+      background: var(--amber);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 10px rgba(212,96,10,0.22);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .video-play:hover .video-play-icon,
+    .video-play:focus-visible .video-play-icon { transform: scale(1.08); background: var(--amber-light); }
+
+    .video-play-icon svg { width: 26px; height: 26px; margin-left: 4px; fill: #fff; }
+
+    .video-duration {
+      position: absolute;
+      right: 1rem; bottom: 1rem;
+      font-family: var(--ff-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      color: #fff;
+      background: rgba(10,12,16,0.7);
+      padding: 0.3rem 0.55rem;
+      border-radius: 2px;
+    }
+
     /* ── About ── */
     #about {
       background: var(--ink);
@@ -787,6 +885,7 @@
 
     /* ── Responsive ── */
     @media (max-width: 900px) {
+      .video-grid { grid-template-columns: 1fr; gap: 2.5rem; }
       .about-grid { grid-template-columns: 1fr; gap: 3rem; }
       .about-portrait { max-width: 280px; }
       .research-grid { grid-template-columns: repeat(2, 1fr); }
@@ -821,6 +920,7 @@
   <nav id="navbar">
     <a class="nav-logo" href="#hero">ITL <span>//</span> IISc</a>
     <ul class="nav-links" id="nav-links">
+      <li><a href="#video">Video</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#research">Research</a></li>
       <li><a href="#publications">Publications</a></li>
@@ -892,6 +992,40 @@
     </div>
 
     <div class="hero-scroll" aria-hidden="true">scroll</div>
+  </section>
+
+  <!-- ── Intro Video ── -->
+  <section id="video">
+    <div class="container">
+      <div class="video-grid">
+        <div>
+          <p class="section-label">// The Lab in 60 Seconds</p>
+          <h2 class="section-title">Turbulence &times; AI</h2>
+          <div class="divider"></div>
+          <p class="video-intro">
+            A one-minute introduction to the Intelligent Turbulence Lab at IISc Bengaluru:
+            the questions we ask about turbulent flows, and how we bring together
+            high-fidelity simulation and machine learning to answer them.
+          </p>
+          <p class="video-meta">
+            Watch on <a href="https://youtu.be/axxS5yz5IcU" target="_blank" rel="noopener">YouTube</a>
+            · <a href="https://www.youtube.com/@InTurbLab" target="_blank" rel="noopener">@InTurbLab</a>
+          </p>
+        </div>
+        <div class="video-frame" id="video-frame">
+          <button class="video-play" id="video-play" type="button"
+                  aria-label="Play video: Intelligent Turbulence Lab (InTurb) | Turbulence × AI at IISc Bengaluru">
+            <img src="https://i.ytimg.com/vi/axxS5yz5IcU/maxresdefault.jpg"
+                 onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/axxS5yz5IcU/hqdefault.jpg'"
+                 alt="" loading="lazy" decoding="async" />
+            <span class="video-play-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z" /></svg>
+            </span>
+            <span class="video-duration" aria-hidden="true">0:58</span>
+          </button>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- ── About ── -->
@@ -1211,6 +1345,19 @@
     }
 
     loadPublications();
+
+    // ── Intro video: load the YouTube player only when clicked ──
+    document.getElementById('video-play').addEventListener('click', () => {
+      const frame = document.getElementById('video-frame');
+      const iframe = document.createElement('iframe');
+      iframe.src = 'https://www.youtube-nocookie.com/embed/axxS5yz5IcU?autoplay=1&rel=0&modestbranding=1';
+      iframe.title = 'Intelligent Turbulence Lab (InTurb) | Turbulence × AI at IISc Bengaluru';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      iframe.allowFullscreen = true;
+      frame.replaceChildren(iframe);
+      iframe.focus();
+    });
 
     // ── Intersection observer for subtle fade-in ──
     const observer = new IntersectionObserver(entries => {

@@ -211,6 +211,7 @@ curl -I https://ghanesh91.github.io/intelligent-turbulence-lab/
 
 Current sections (in order):
 - [x] Hero — animated vortex, lab identity
+- [x] Video — "Lab in 60 Seconds" YouTube intro (click-to-load embed, ID axxS5yz5IcU)
 - [x] About — PI bio, links
 - [x] Research — 6 research area cards
 - [x] Publications — 2 papers (PRF 2021, PRF 2022)
