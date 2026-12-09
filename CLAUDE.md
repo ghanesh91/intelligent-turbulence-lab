@@ -113,7 +113,7 @@ Find `<div class="research-grid">` and add a `.research-card`:
 ```
 
 ### Update Contact Info
-Search for `ghanesh@iisc.ac.in` and replace with the real IISc email when available.
+Contact email is `ghaneshn@iisc.ac.in` (used in `index.html` Join section and `data/team.json`).
 
 ---
 
