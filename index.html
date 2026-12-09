@@ -218,6 +218,46 @@
       max-width: 500px;
     }
 
+    /* ── Typewriter (title types once, topics cycle) ── */
+    .typer-line {
+      display: block;
+      min-height: 1.7em;
+    }
+
+    .typer-topic {
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .tw-ch { visibility: hidden; }
+    .tw-ch.on { visibility: visible; }
+
+    .tw-cursor {
+      display: inline-block;
+      width: 0.09em;
+      min-width: 2px;
+      height: 1em;
+      margin-left: 0.06em;
+      vertical-align: -0.12em;
+      background: var(--amber);
+      animation: tw-blink 1s steps(1) infinite;
+    }
+
+    .hero-title .tw-cursor { height: 0.82em; vertical-align: -0.04em; }
+    .tw-cursor.typing { animation: none; }
+
+    @keyframes tw-blink { 50% { opacity: 0; } }
+
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
     .hero-ctas {
       display: flex;
       gap: 1rem;
@@ -949,6 +989,7 @@
       }
       .nav-links.open a { font-size: 1.1rem; }
       .hero-viz { display: none; }
+      .typer-line { min-height: 3.4em; }
       .research-grid { grid-template-columns: 1fr; }
       .pub-item { grid-template-columns: 1fr; gap: 0.25rem; }
       .pub-year { font-size: 0.7rem; }
@@ -1002,10 +1043,11 @@
 
     <div class="hero-content">
       <p class="hero-eyebrow">// IISc Mechanical Engineering · Bangalore</p>
-      <h1 class="hero-title">Intelligent<br /><em>Turbulence</em><br />Lab</h1>
-      <p class="hero-subtitle">
-        Large Eddy Simulation · Wind Energy · Atmospheric Turbulence ·
-        Machine Learning for Fluid Mechanics
+      <h1 class="hero-title" id="hero-title" aria-label="Intelligent Turbulence Lab">Intelligent<br /><em>Turbulence</em><br />Lab</h1>
+      <p class="hero-subtitle hero-typer">
+        <span class="sr-only">We simulate turbulent flows, uncover the physics behind them,
+          and build models with physics and ML.</span>
+        <span class="typer-line" aria-hidden="true"><strong class="typer-topic" id="typer-topic">We simulate turbulent flows</strong><span class="tw-cursor" id="typer-cursor"></span></span>
       </p>
       <div class="hero-ctas">
         <a class="btn btn-amber" href="#research">Explore Research</a>
@@ -1400,6 +1442,73 @@
     }
 
     loadPublications();
+
+    // ── Hero typewriter: title types once, then research topics cycle ──
+    (() => {
+      const title = document.getElementById('hero-title');
+      const topicEl = document.getElementById('typer-topic');
+      const topicCursor = document.getElementById('typer-cursor');
+      const TOPICS = [
+        'We simulate turbulent flows',
+        'We uncover the physics behind them',
+        'We build models with physics and ML'
+      ];
+      // Reduced motion: leave the static title and first topic, no cursor animation
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        topicCursor.style.animation = 'none';
+        return;
+      }
+      const wait = ms => new Promise(r => setTimeout(r, ms));
+
+      // 1) Title: wrap every character in a hidden span (layout is reserved, so nothing jumps), then reveal
+      const chars = [];
+      const walk = node => {
+        [...node.childNodes].forEach(n => {
+          if (n.nodeType === 3) {
+            const frag = document.createDocumentFragment();
+            for (const c of n.textContent) {
+              const s = document.createElement('span');
+              s.className = 'tw-ch';
+              s.textContent = c;
+              frag.appendChild(s);
+              chars.push(s);
+            }
+            n.replaceWith(frag);
+          } else if (n.nodeType === 1) walk(n);
+        });
+      };
+      walk(title);
+      const titleCursor = document.createElement('span');
+      titleCursor.className = 'tw-cursor typing';
+      titleCursor.setAttribute('aria-hidden', 'true');
+      topicCursor.style.visibility = 'hidden';
+      topicEl.textContent = '';
+
+      (async () => {
+        await wait(350);
+        for (const s of chars) {
+          s.classList.add('on');
+          s.after(titleCursor);
+          await wait(s.textContent === ' ' ? 40 : 75);
+        }
+        titleCursor.classList.remove('typing');
+        await wait(900);
+        titleCursor.remove();
+        topicCursor.style.visibility = '';
+
+        // 2) Topics: type, hold, delete, next (loops forever)
+        for (let i = 0; ; i = (i + 1) % TOPICS.length) {
+          const t = TOPICS[i];
+          topicCursor.classList.add('typing');
+          for (let k = 1; k <= t.length; k++) { topicEl.textContent = t.slice(0, k); await wait(45); }
+          topicCursor.classList.remove('typing');
+          await wait(2300);
+          topicCursor.classList.add('typing');
+          for (let k = t.length - 1; k >= 0; k--) { topicEl.textContent = t.slice(0, k); await wait(18); }
+          await wait(300);
+        }
+      })();
+    })();
 
     // ── Videos: load each YouTube player only when its thumbnail is clicked ──
     document.querySelectorAll('.video-frame[data-yt]').forEach(frame => {
